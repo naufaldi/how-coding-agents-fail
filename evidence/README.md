@@ -35,13 +35,24 @@ These files contain selected excerpts and labeled paraphrases from the private s
 | O01 | [Reconstructed screenshot](O01.md) | T3 activity log |
 | O02 | [Missed delayed runtime error](O02.md) | T3 activity log |
 | O03 | [Auto-merge instead of a completed merge](O03.md) | T3 activity log |
+| O04 | [Interrupted continuation and repeated requests](O04.md) | Amp worker and coordinator records |
+| O05 | [Scope and decision ownership](O05.md) | Amp worker, coordinator and correction records |
+| O06 | [Incomplete exact-head checks and review](O06.md) | Amp worker, review and merge records |
+| O07 | [Capture and build provenance](O07.md) | Amp worker and review records |
+| O08 | [Coverage gaps and weak assertions](O08.md) | Amp worker and test records |
+| O09 | [Defects caught before delivery](O09.md) | Amp worker and review records |
+| O10 | [Performance comparisons and failed budgets](O10.md) | Amp worker and measurement records |
+| O11 | [Unsupported readiness and approval labels](O11.md) | Amp worker, review and issue records |
+| O12 | [Incomplete delivery handoffs](O12.md) | Amp worker, delivery and issue records |
+| O13 | [False-green wrappers and cleanup](O13.md) | Amp worker, check and cleanup records |
+| O14 | [Requirements and workflow substitution](O14.md) | Older Amp records; provider metadata only |
 
 ## How to read the evidence
 
 - `User`, `Agent`, `Tool call` and `Tool result` identify where each excerpt originated. The headings and assessments are editorial context, not part of the original transcript.
 - `[REDACTED ...]` replaces private information. `[... omitted ...]` indicates that surrounding material was intentionally excluded. Record numbers are local transcript line numbers or T3 activity positions; they are not public identifiers.
 - The excerpts retain the original spelling and wording where practical. English explanations of Indonesian excerpts are labeled as summaries, not quoted translations. JSON excerpts may be limited to selected fields while preserving their recorded values.
-- For C09–C28, each table places the instruction, recorded action and result, and report or correction side by side. All entries are anonymized paraphrases. Some briefs were relayed by coordinators; a relay is not a direct human message. Model attribution comes from Amp thread metadata. A case can contain multiple incidents with the same mechanism.
+- For C09–C28 and O04–O14, each table places the instruction, recorded action and result, and report or correction side by side. All entries are anonymized paraphrases. Some briefs were relayed by coordinators; a relay is not a direct human message. Attribution comes from Amp metadata, checked at the relevant turn when a thread used multiple models. A case can contain multiple incidents with the same mechanism. The [mixed-model navigation incident](C26.md) is listed once.
 - The underlying logs are private. These records are curated and cannot be independently authenticated or reproduced from this repository. Raw session files, private source links and proprietary source code are deliberately not published.
 
 The strongest evidence in this collection comes from tool results that contradict an earlier claim or show an action occurred before a human correction. The cases establish behavior and consequences, not a model's intent.
