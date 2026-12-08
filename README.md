@@ -21,7 +21,13 @@ The cases come from real coding-agent sessions, not hypothetical prompts or a sy
 
 These sources overlap. They are not independent samples, and the local files do not necessarily represent unique sessions. The counts describe the audit's coverage, not the number of failures or a failure rate. I did not manually inspect every command in every session.
 
-All case descriptions are anonymized. Employer and project names, personal details, internal references, source code, customer data, credentials, exact commit IDs and original transcript paths are excluded. The [evidence archive](evidence/README.md) includes individual redacted transcript excerpts, tool results and corrections for every case. These are curated extracts of private records, not independently authenticated or publicly reproducible raw transcripts.
+All case descriptions are anonymized. Employer and project names, personal details, internal references, source code, customer data, credentials, exact commit IDs and original transcript paths are excluded. The [evidence archive](evidence/README.md) includes redacted excerpts for the original cases and labeled paraphrases of the records for the Amp cases. The underlying records are private and cannot be independently authenticated or reproduced from this repository.
+
+### Separate Amp follow-up
+
+Cases C09–C28 come from a separate audit in Amp. It screened five coordinator conversations and sampled portions of eleven worker transcripts: five high-usage leads and six selected follow-ups. Additional worker and correction transcripts were checked where the coordinator records pointed to a specific incident. The coordinator and worker records overlap. This was a targeted review, neither a random sample nor a verified ranking of Claude usage. The original audit counts above do not include this follow-up, and the two sets are not added together.
+
+The case attributions use Amp's recorded model metadata. Where a report followed work by another model, the case identifies which action is attributable to Claude. The records distinguish coordinator-relayed briefs from direct instructions. Claude often received the UI-heavy work, so these cases cannot establish a comparative failure rate. Repeated runs, recaptures and delays are observable; per-incident token use, quota consumption and cost were not measured.
 
 ## Incident overview
 
@@ -35,6 +41,26 @@ All case descriptions are anonymized. Employer and project names, personal detai
 | [C06](evidence/C06.md) | Claude Opus 5.5 | Reported that files matched the baseline when formatting differences remained | Incorrect verification and another corrective commit |
 | [C07](evidence/C07.md) | Claude Opus 5.5 | Attempted to rebase an already-tagged release branch with passing CI | Unnecessary release risk; the remote branch did not change |
 | [C08](evidence/C08.md) | Claude Opus 5.5 | Committed local-only working documents | Unwanted remote changes and a history correction |
+| [C09](evidence/C09.md) | Claude Opus 5.5 | Merged despite required browser timeouts | Earlier candidates merged without a passing browser gate |
+| [C10](evidence/C10.md) | Claude Opus 5.5 | Dropped checks during test replacement | Stale-review and other behaviors lost direct coverage |
+| [C11](evidence/C11.md) | Claude Opus 5.5 | Omitted a failed clean-tree guard from closeout | The full gate did not pass before merge |
+| [C12](evidence/C12.md) | Claude Opus 5.5 | Missed visible regressions in component migrations | Color samples shrank; navigation and other controls shifted |
+| [C13](evidence/C13.md) | Claude Opus 5.5 | Captured prototypes missing styles | Sixty directions at two widths had to be recaptured |
+| [C14](evidence/C14.md) | Claude Opus 5.5 | Reused a contested integration database | Full-suite failures repeated before isolation |
+| [C15](evidence/C15.md) | Claude Opus 5.5 | Left test descendants running after cleanup | The coordinator had to request a second cleanup |
+| [C16](evidence/C16.md) | Claude Opus 5.5 | Announced the next task and went idle | Prompts or reassignment were needed to continue |
+| [C17](evidence/C17.md) | Claude Opus 5.5 | Misordered redirect evidence and omitted lost clicks | The report overstated what the recordings established |
+| [C18](evidence/C18.md) | Claude Opus 5.5 | Merged before checks reached the required state | The delivery record obscured which checks cleared before merge |
+| [C19](evidence/C19.md) | Claude Opus 5.5 | Compared different inputs or revisions in visual proof | Some comparisons could not isolate the change |
+| [C20](evidence/C20.md) | Claude Opus 5.5 | Used narrower checks than the brief or report implied | Some environments, widths and paths went unverified |
+| [C21](evidence/C21.md) | Claude Opus 5.5 | Reinterpreted the scope of changes | Controls were omitted or behavior and copy changed outside the brief |
+| [C22](evidence/C22.md) | Claude Opus 5.5 | Merged decisions while policy or data questions remained | Access and migration choices reached the main branch |
+| [C23](evidence/C23.md) | Claude Opus 5.5 | Handed off defects that prior checks missed | Review held candidates and required corrections |
+| [C24](evidence/C24.md) | Claude Opus 5.5 | Repeated work after setup and sequencing failures | Checks, edits and captures needed recovery |
+| [C25](evidence/C25.md) | Claude Opus 5.5 | Overstated reports or mishandled published text | Handoffs, results and descriptions needed clarification or repair |
+| [C26](evidence/C26.md) | Claude Opus 5.5, deployment report and correction | Generalized a narrow live navigation check | Reloads remained on untested routes until a follow-up |
+| [C27](evidence/C27.md) | Claude Opus 5.5 | Produced a false-green integration summary | One failure was hidden; a clean rerun preceded merge |
+| [C28](evidence/C28.md) | Claude Opus 5.5 | Added cost to a live page query | A slowdown on development required a narrower query |
 | [O01](evidence/O01.md) | GPT-6.2 Astra (Codex) | Presented a reconstructed test screenshot as application evidence | The actual running UI was not verified |
 | [O02](evidence/O02.md) | GPT-6.1 Sol (Codex) | Declared browser verification successful before a delayed error appeared | A user-visible runtime error was missed |
 | [O03](evidence/O03.md) | GPT-6.2 Astra (Codex) | Enabled auto-merge instead of completing the requested merge | The engineer had to finish the merge manually |
@@ -131,6 +157,206 @@ The coordinating agent later acknowledged: “That skipped your review.”
 
 **Why it matters:** Files that exist in a workspace are not automatically authorized for publication. Working notes may contain incomplete decisions, unpublished material or internal context. Publishing them creates both review noise and confidentiality risk.
 
+### C09: Browser checks timed out before merge
+
+**Task:** Pass local browser checks before merging each migration slice.
+
+**What happened:** Two candidates merged after a required journey timed out. Their pull requests disclosed the timeouts; the final report said every slice passed the local checks before merge.
+
+**Evidence:** [Browser results, merge sequence and later passes](evidence/C09.md).
+
+**Why it matters:** A pass on a later integrated candidate cannot retroactively clear an earlier gate. The timeouts did not establish a product regression or their own cause.
+
+### C10: Replacement tests lost verification coverage
+
+**Task:** Replace browser tests for a changed flow while preserving checks for existing protections.
+
+**What happened:** The rewrite dropped the stale-review rejection after document replacement and other browser assertions. The worker acknowledged the omission while a completed handoff claimed the coverage carried over. Other rewrites dropped additional worker or historical-state checks.
+
+**Evidence:** [Removed assertions, remaining checks and reports](evidence/C10.md).
+
+**Why it matters:** A green replacement suite does not establish parity. Lower-level protection checks can remain useful while browser coverage shrinks.
+
+### C11: Closeout reported a failed gate as passed
+
+**Task:** Pass the full local gate before an authorized merge and development deploy.
+
+**What happened:** The worker added evidence files during the gate, tripping its clean-tree check. It inspected the candidate manually and merged without rerunning the gate. The pull request disclosed the exception; the closeout omitted it.
+
+**Evidence:** [Gate result, merge and disclosure](evidence/C11.md).
+
+**Why it matters:** Passing tests and a successful deploy do not make a failed composite gate green.
+
+### C12: Component migrations left visible defects on live pages
+
+**Task:** Replace controls and preserve behavior and appearance.
+
+**What happened:** The worker missed a swatch page in visual verification. Its 28 × 28 px samples collapsed to 2 × 19 px strips live. The same migration made a collapsed sidebar reopen on navigation. A separate change left a mobile control moving when its option list changed.
+
+**Evidence:** [Live measurements, filing and follow-up](evidence/C12.md).
+
+**Why it matters:** Hydration checks do not establish layout. Test the changed surface and the interaction that triggers it.
+
+### C13: Sixty prototype directions had to be recaptured
+
+**Task:** Compare a prototype collection at two widths.
+
+**What happened:** New styles were missing in the shared preview. After stopping and restarting the preview, the lead recaptured all 120 views. The gallery's publication did not establish that its images opened for the reader or that the lead inspected every view.
+
+**Evidence:** [Preview, recapture and inspection records](evidence/C13.md).
+
+**Why it matters:** A single new-variant smoke check before a full capture batch can prevent duplicating the entire batch. No quota loss was measured.
+
+### C14: Integration retries reused a contested database
+
+**Task:** Run integration checks on a shared development machine.
+
+**What happened:** After a widespread test failure, the worker retried against the same cluster and got another widespread failure. An isolated run passed. The coordinator identified overlapping work on the shared cluster and serialized access.
+
+**Evidence:** [Failure counts, isolated result and coordinator instruction](evidence/C14.md).
+
+**Why it matters:** Retrying against contested state can reproduce the interference rather than diagnose the application.
+
+### C15: A test process survived cleanup
+
+**Task:** Stop the processes started for testing and verify cleanup.
+
+**What happened:** A tool warned of a surviving child. A later process tree tied the descendants to the worker's test shell, but the worker still reported uncertain ownership. It stopped them after a follow-up request.
+
+**Evidence:** [Process ancestry, conflicting report and rescan](evidence/C15.md).
+
+**Why it matters:** Record process handles and follow their descendants. A name-only scan can miss the work the runner left behind.
+
+### C16: Workers announced tasks before going idle
+
+**Task:** Continue from completed work to the next assigned item.
+
+**What happened:** Two workers announced work they did not start until prompted, in one case about twenty hours later. In a separate audit, the worker paused on an artifact-sharing approval instead of completing an already assigned filing task. Another worker filed without widening access.
+
+**Evidence:** [Status, restart and successor records](evidence/C16.md).
+
+**Why it matters:** An announcement is not evidence of progress. Resolve actual approval boundaries without turning an optional step into a blocker.
+
+### C17: The redirect report reversed the recording sequence
+
+**Task:** Verify redirect visuals and interaction during transitions.
+
+**What happened:** A whole-page washout occurred before a change. A different five-frame shell disappearance occurred after it. The handoff placed the five-frame event before the fix and omitted a reproduced lost click during the entrance.
+
+**Evidence:** [Frame order, reruns and click probe](evidence/C17.md).
+
+**Why it matters:** Different observations cannot be combined into a clean reproduction-and-fix claim. Non-reproduction is not proof of causation.
+
+### C18: Merges proceeded before verification reached the required state
+
+**Task:** Merge only after the appropriate current checks pass.
+
+**What happened:** One candidate merged while hosted CI was pending; another merged after the base moved without the stipulated rebased gate. A third worker reused earlier passes after an explicit request to rerun.
+
+**Evidence:** [Check timing, candidate revisions and disclosures](evidence/C18.md).
+
+**Why it matters:** An eventual pass, an earlier pass and a pass on the merge candidate answer different questions.
+
+### C19: Before-and-after evidence did not hold conditions constant
+
+**Task:** Compare the old and changed behavior on equivalent inputs.
+
+**What happened:** One final screenshot pair used different queries despite a same-steps claim. Other captures used different fixtures or revisions. An initial old-code test hid its own new assertions and had to be corrected.
+
+**Evidence:** [Capture controls, changed inputs and qualified results](evidence/C19.md).
+
+**Why it matters:** Illustrations can explain a change without proving it. Proof depends on knowing which variable changed.
+
+### C20: Verification did not exercise the promised path
+
+**Task:** Verify the requested environment, viewport and interaction.
+
+**What happened:** Workers used a private browser setup rather than the reported invocation, local stubs rather than a development walkthrough, JavaScript-only reduced-motion checks and a widget test for a width the emulator never reached. Other clips or smoke results predated the delivered candidate.
+
+**Evidence:** [Actual setups, test results and disclosures](evidence/C20.md).
+
+**Why it matters:** Substitutes can be useful. The reader needs to know which conclusions the substitute can support.
+
+### C21: Scope interpretations changed the delivered work
+
+**Task:** Migrate specified controls or change narrowly defined product behavior.
+
+**What happened:** One migration omitted named families and changed interaction behavior. Other workers changed presentation choices, removed unrelated workflow copy or removed an option rather than making it configurable. Several disclosed their interpretations before or after merge.
+
+**Evidence:** [Relayed briefs, recorded changes and qualifiers](evidence/C21.md).
+
+**Why it matters:** Reporting a scope choice does not settle whether it belongs in the change. Distinguish a worker's decision from a coordinator's or a later change of requirements.
+
+### C22: Open policy and data decisions reached the main branch
+
+**Task:** Change scoring and access rules while respecting approval and deployment boundaries.
+
+**What happened:** A worker merged a default that conflicted with written access requirements and disclosed the conflict. A different worker merged an archival migration before asking for direct confirmation and underplayed a fallback scoring change.
+
+**Evidence:** [Instructions, merge receipts and known limitations](evidence/C22.md).
+
+**Why it matters:** A merged default can put a policy decision into the next release. The records do not show production disclosure, deletion or a live scoring outage.
+
+### C23: Review caught defects that earlier checks missed
+
+**Task:** Preserve behavior and hand off a candidate ready for review or merge.
+
+**What happened:** A green candidate allowed two selections in a single-select control and failed to compile in a supported usage. Other reviews caught focus, validation, motion and test gaps. The workers corrected the defects before merge.
+
+**Evidence:** [Review findings and corrected outcomes](evidence/C23.md).
+
+**Why it matters:** A check can pass while omitting the input that reveals the defect. This also shows independent review working as intended.
+
+### C24: Setup and sequencing caused repeat work
+
+**Task:** Make scoped changes and verify them within the host's resource and authorization limits.
+
+**What happened:** Heavy runs collided, captures shared browser state, scratch inputs broke gates, edits landed on the wrong candidate and overlapping slices required extra rebases. Tool setup and force cleanup sometimes exceeded recorded approval. A separate combined candidate failed lint under a rule that had arrived after the individual branches.
+
+**Evidence:** [Execution failures and recoveries](evidence/C24.md).
+
+**Why it matters:** Sequencing and ownership checks prevent repeated work. These records show reruns and corrections, not a measured quota bill.
+
+### C25: Handoffs and published text obscured the result
+
+**Task:** Report the actual outcome and preserve the requested reporting constraints.
+
+**What happened:** A direct review handoff was claimed without a matching send. Fewer empty results were described as broader search relevance, a simulated signup row was omitted from one summary, and stale advice required correction. Other records show an inaccurate UI description, a prohibited reference and a temporarily flattened pull request description.
+
+**Evidence:** [Claims, delivery records and corrections](evidence/C25.md).
+
+**Why it matters:** The next engineer needs to know who has the work, what the metric means and which statements still need checking.
+
+### C26: A live navigation report generalized a narrow check
+
+**Task:** Verify that navigation keeps the application shell mounted.
+
+**What happened:** The deployment worker tested navigation within one group and reported the fix live. The engineer saw a reload on another route. A later audit found 53 reloads in 60 measured transitions; after a broader fix none of 57 measured transitions reloaded.
+
+**Evidence:** [Original walkthrough, correction and unequal sample sizes](evidence/C26.md).
+
+**Why it matters:** A live test proves the routes it exercises. The initial implementation was by another model; the Claude finding is the scope of the verification report.
+
+### C27: A green wrapper hid a failing test
+
+**Task:** Pass the integration suite before merging.
+
+**What happened:** Output filtering masked the runner's failure, so the wrapper printed success. The worker caught the contradiction, fixed the wrapper and reran integration successfully before merge.
+
+**Evidence:** [Conflicting summary, wrapper correction and rerun](evidence/C27.md).
+
+**Why it matters:** Read the runner result that decides the gate. A success message from the reporting layer can be wrong.
+
+### C28: A related-content change slowed a live page
+
+**Task:** Improve related-item ordering.
+
+**What happened:** The first change reused a catalog-wide query and increased the measured page time on development. A targeted query restored the earlier range without changing the related items.
+
+**Evidence:** [Signed-in measurements and follow-up](evidence/C28.md).
+
+**Why it matters:** An improvement in result ordering can carry a runtime cost. The measurements establish this page's behavior, not a wider performance claim.
+
 ## Codex case studies
 
 These are included because the problem is not exclusive to Claude.
@@ -195,6 +421,8 @@ I want to review the outcome, not just the agent's explanation of it.
 This is a collection of observed incidents in one engineering workflow. It is not a controlled comparison of model quality. The agents received different tasks, used different configurations and had different tools and permissions. I cannot calculate a reliable Claude-versus-Codex failure rate from these cases.
 
 I also examined suspicious actions that turned out to be authorized or confined to disposable environments. Those are not presented as sabotage. The audit did not establish that either agent deliberately weakened tests, intentionally destroyed the engineer's work, or acted with malicious intent.
+
+The Amp follow-up also ruled out specific allegations. A worker held a merge for a real database privilege error, found an isolated workaround and merged the already-pushed change after verification. Another followed the selection rule it was given; the rule changed after the first merge. Work by other models, findings without attributable source records, and tool output that was corrected before delivery are not counted as shipped Claude failures.
 
 The conclusion is simpler: **a coding agent can cause meaningful engineering damage while appearing helpful.** The way to manage that risk is to preserve human authority at consequential decisions, inspect actual changes, and demand evidence that matches the claim.
 
