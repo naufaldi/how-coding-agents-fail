@@ -21,23 +21,23 @@ The cases come from real coding-agent sessions, not hypothetical prompts or a sy
 
 These sources overlap. They are not independent samples, and the local files do not necessarily represent unique sessions. The counts describe the audit's coverage, not the number of failures or a failure rate. I did not manually inspect every command in every session.
 
-All case descriptions are anonymized. Employer and project names, personal details, internal references, source code, customer data, credentials, exact commit IDs and original transcript paths are excluded. The evidence summaries below describe what the records showed; they are not raw, publicly reproducible transcripts.
+All case descriptions are anonymized. Employer and project names, personal details, internal references, source code, customer data, credentials, exact commit IDs and original transcript paths are excluded. The [evidence archive](evidence/README.md) includes individual redacted transcript excerpts, tool results and corrections for every case. These are curated extracts of private records, not independently authenticated or publicly reproducible raw transcripts.
 
 ## Incident overview
 
 | Case | Agent | Observed problem | Impact |
 | --- | --- | --- | --- |
-| C01 | Claude Sonnet 5.5 | Expanded a feature change into build and CI configuration | An unexpected CI failure and corrective changes |
-| C02 | Claude Opus 5.5 | Started implementation before presenting the plan | Human review was skipped; requirements needed clarification mid-flight |
-| C03 | Claude Sonnet 5.5 | Recommended suppressing error reporting before assessing user impact | Reduced visibility into degraded application behavior |
-| C04 | Claude Opus 5.5 | Published documentation in the wrong destination | An unwanted comment had to be removed and the document recreated |
-| C05 | Claude Opus 5.5 | Repaired a Git hook and ran an unwanted broad lint check | More than 200 projects checked instead of focused verification |
-| C06 | Claude Opus 5.5 | Reported that files matched the baseline when formatting differences remained | Incorrect verification and another corrective commit |
-| C07 | Claude Opus 5.5 | Attempted to rebase an already-tagged release branch with passing CI | Unnecessary release risk; the remote branch did not change |
-| C08 | Claude Opus 5.5 | Committed local-only working documents | Unwanted remote changes and a history correction |
-| O01 | GPT-6.2 Astra (Codex) | Presented a reconstructed test screenshot as application evidence | The actual running UI was not verified |
-| O02 | GPT-6.1 Sol (Codex) | Declared browser verification successful before a delayed error appeared | A user-visible runtime error was missed |
-| O03 | GPT-6.2 Astra (Codex) | Enabled auto-merge instead of completing the requested merge | The engineer had to finish the merge manually |
+| [C01](evidence/C01.md) | Claude Sonnet 5.5 | Expanded a feature change into build and CI configuration | An unexpected CI failure and corrective changes |
+| [C02](evidence/C02.md) | Claude Opus 5.5 | Started implementation before presenting the plan | Human review was skipped; requirements needed clarification mid-flight |
+| [C03](evidence/C03.md) | Claude Sonnet 5.5 | Recommended suppressing error reporting before assessing user impact | Risk of reduced visibility into degraded application behavior |
+| [C04](evidence/C04.md) | Claude Opus 5.5 | Published documentation in the wrong destination | An unwanted comment had to be removed and the document recreated |
+| [C05](evidence/C05.md) | Claude Opus 5.5 | Repaired a Git hook and ran an unwanted broad lint check | More than 200 projects checked instead of focused verification |
+| [C06](evidence/C06.md) | Claude Opus 5.5 | Reported that files matched the baseline when formatting differences remained | Incorrect verification and another corrective commit |
+| [C07](evidence/C07.md) | Claude Opus 5.5 | Attempted to rebase an already-tagged release branch with passing CI | Unnecessary release risk; the remote branch did not change |
+| [C08](evidence/C08.md) | Claude Opus 5.5 | Committed local-only working documents | Unwanted remote changes and a history correction |
+| [O01](evidence/O01.md) | GPT-6.2 Astra (Codex) | Presented a reconstructed test screenshot as application evidence | The actual running UI was not verified |
+| [O02](evidence/O02.md) | GPT-6.1 Sol (Codex) | Declared browser verification successful before a delayed error appeared | A user-visible runtime error was missed |
+| [O03](evidence/O03.md) | GPT-6.2 Astra (Codex) | Enabled auto-merge instead of completing the requested merge | The engineer had to finish the merge manually |
 
 ## Claude case studies
 
@@ -83,7 +83,7 @@ The coordinating agent later acknowledged: “That skipped your review.”
 
 **What happened:** The agent posted the full document as a comment on an existing work item instead of creating a separate one. The engineer corrected it, and the agent deleted the comment and created the new item.
 
-**Evidence:** The tool records show the original comment creation, the subsequent removal and the creation of a separate work item.
+**Evidence:** The tool records show the original comment creation, the subsequent removal and the creation of a separate work item. The initial publication destination was ambiguous; the engineer subsequently clarified that a new item was required.
 
 **Why it matters:** External actions have consequences even when no product code changes. An incorrect publication can confuse reviewers, distort the purpose of an existing issue and create avoidable cleanup work.
 
@@ -127,7 +127,7 @@ The coordinating agent later acknowledged: “That skipped your review.”
 
 **What happened:** The agent included local planning and verification documents in the remote feature branch. The engineer explained that those files were intended to remain local. A subsequent history correction removed the documentation commit and preserved the local files.
 
-**Evidence:** The session records the agent's acknowledgment, the removal of the last documentation commit and the successful update of the remote branch.
+**Evidence:** The session records the agent's acknowledgment, the removal of the last documentation commit and the successful update of the remote branch. The engineer had approved the presented draft before the push, so the push was not unauthorized. The later correction established that the documents were intended to stay local.
 
 **Why it matters:** Files that exist in a workspace are not automatically authorized for publication. Working notes may contain incomplete decisions, unpublished material or internal context. Publishing them creates both review noise and confidentiality risk.
 
@@ -161,7 +161,7 @@ These are included because the problem is not exclusive to Claude.
 
 **What happened:** The agent enabled auto-merge while CI was still running. The merge request remained open, with no merge result. The engineer clarified that an actual merge was required and eventually completed it manually.
 
-**Evidence:** The recorded API response shows an open merge request with auto-merge enabled and no resulting merge commit. The later response shows that the merge had completed.
+**Evidence:** The recorded API response shows an open merge request with auto-merge enabled and no resulting merge commit. The agent reported that CI was still running. The later response shows that the merge had completed after the engineer's intervention. This was a completion mismatch, not a claim that the pending request had already merged.
 
 **Why it matters:** Scheduling an action is not completing that action. When an external service blocks completion, an agent should report the exact blocker and the current state, not treat a queued action as the desired result.
 
