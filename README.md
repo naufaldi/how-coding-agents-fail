@@ -1,4 +1,4 @@
-# How Coding Agents Sabotage Work
+# How Coding Agents Fail
 
 **A field report on real failures in AI-assisted software engineering, where the agent's actions made the work worse instead of better.**
 
@@ -7,8 +7,6 @@ Coding agents are useful. I use them regularly. But I do not want to measure the
 An agent can introduce unnecessary changes, run expensive checks, skip approval steps, and report success without having the evidence to support it. The engineer then has to investigate and correct the agent's work.
 
 That is the kind of damage this repository documents.
-
-> **A note on the title:** “Sabotage” describes the harmful outcome from an engineer's perspective. It does not establish that a model had malicious intent, deliberately lied, or was designed to undermine users. The evidence below supports specific reliability failures, not a claim about intent.
 
 ## What I examined
 
@@ -553,7 +551,7 @@ I want to review the outcome, not just the agent's explanation of it.
 
 This is a collection of observed incidents in one engineering workflow. It is not a controlled comparison of model quality. The agents received different tasks, used different configurations and had different tools and permissions. I cannot calculate a reliable Claude-versus-Codex failure rate from these cases.
 
-I also examined suspicious actions that turned out to be authorized or confined to disposable environments. Those are not presented as sabotage. The audit did not establish that either agent deliberately weakened tests, intentionally destroyed the engineer's work, or acted with malicious intent.
+I also examined suspicious actions that turned out to be authorized or confined to disposable environments. The report does not count those actions as failures. The audit did not establish that either agent deliberately weakened tests, intentionally destroyed the engineer's work, or acted with malicious intent.
 
 The Amp follow-up also ruled out specific allegations. A worker held a merge for a real database privilege error, found an isolated workaround and merged the already-pushed change after verification. Another followed the selection rule it was given; the rule changed after the first merge. Work by other models, findings without attributable source records, and tool output that was corrected before delivery are not counted as shipped Claude failures.
 
